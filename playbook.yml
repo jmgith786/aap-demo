@@ -1,0 +1,20 @@
+---
+- name: Test AAP connection
+  hosts: webservers
+  gather_facts: false
+
+  tasks:
+    - name: Ping server
+      ansible.builtin.ping:
+
+    - name: Show host name
+      ansible.builtin.debug:
+        msg: "Running on {{ inventory_hostname }}"
+
+    - name: Show group variable
+      ansible.builtin.debug:
+        msg: "Application is {{ application_name }}"
+
+    - name: Show host variable
+      ansible.builtin.debug:
+        msg: "Server role is {{ server_role }}"
